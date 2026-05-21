@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  :root {
+    --bg: #f8f7ff;
+    --surface: #ffffff;
+    --surface2: #f1f0fb;
+    --border: #e4e2f5;
+    --text: #0f0e1a;
+    --text-muted: #6b6880;
+    --accent: #7c3aed;
+    --accent-light: #ede9fe;
+    --accent-glow: #7c3aed30;
+  }
+
+  .dark {
+    --bg: #0a0910;
+    --surface: #12101e;
+    --surface2: #1c1829;
+    --border: #2a2440;
+    --text: #f0eeff;
+    --text-muted: #8b82b0;
+    --accent: #9333ea;
+    --accent-light: #1e1533;
+    --accent-glow: #9333ea40;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+}
+
+@layer utilities {
+  .font-display { font-family: 'Syne', sans-serif; }
+
+  .glass {
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .dark .glass {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .card-surface {
+    background-color: var(--surface);
+    border-color: var(--border);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .text-primary { color: var(--text); }
+  .text-muted { color: var(--text-muted); }
+  .bg-surface { background-color: var(--surface); }
+  .bg-surface2 { background-color: var(--surface2); }
+  .border-theme { border-color: var(--border); }
+  .accent-glow { box-shadow: 0 0 20px var(--accent-glow); }
+}
